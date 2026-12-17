@@ -16,6 +16,14 @@ default_flow = "analyze_and_modify"
   api_key_env = "OPENROUTER_API_KEY"
   default_model = "openai/o3-mini-high"
 
+  # AI/ML API (https://aimlapi.com): OpenAI-compatible, many chat models behind one key.
+  # Uncomment and set AIMLAPI_API_KEY to use it, then reference it in a step with
+  # provider = "aimlapi". Every enabled provider needs its key at startup.
+  # [providers.aimlapi]
+  # type = "aimlapi"
+  # api_key_env = "AIMLAPI_API_KEY"
+  # default_model = "openai/gpt-4.1-mini"
+
 [flows]
   [flows.analyze_and_modify]
   description = "Analyze code and suggest modifications"

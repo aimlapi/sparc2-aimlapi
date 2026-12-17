@@ -68,6 +68,13 @@ function processAgentConfig(config: RawAgentConfig): AgentConfig {
         });
         break;
 
+      case "aimlapi":
+        providers[name] = ProviderFactory.createAimlApiProvider(name, {
+          apiKeyEnv: providerConfig.api_key_env,
+          defaultModel: providerConfig.default_model,
+        });
+        break;
+
       case "mock":
         providers[name] = ProviderFactory.createMockProvider(name, {
           defaultModel: providerConfig.default_model,

@@ -1,0 +1,20 @@
+[agent]
+name = "AI/ML API test agent"
+description = "Config fixture for the aimlapi provider type"
+default_flow = "chat"
+
+[providers]
+  [providers.aimlapi]
+  type = "aimlapi"
+  api_key_env = "SPARC2_TEST_AIMLAPI_KEY"
+  default_model = "openai/gpt-4.1-mini"
+
+[flows]
+  [flows.chat]
+  description = "Single chat step"
+
+  [flows.chat.steps]
+    [flows.chat.steps.answer]
+    provider = "aimlapi"
+    model = "${providers.aimlapi.default_model}"
+    description = "Answer"

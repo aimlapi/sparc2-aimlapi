@@ -60,6 +60,7 @@ E2B_API_KEY=your_e2b_api_key
 
 # Optional
 OPENROUTER_API_KEY=your_openrouter_api_key
+AIMLAPI_API_KEY=your_aimlapi_api_key
 SPARC2_CONFIG_PATH=/path/to/your/config.toml
 ```
 
@@ -71,6 +72,17 @@ SPARC2_CONFIG_PATH=/path/to/your/config.toml
 ### Optional Environment Variables
 
 - `OPENROUTER_API_KEY`: Your OpenRouter API key for accessing additional models
+- `AIMLAPI_API_KEY`: Your [AI/ML API](https://aimlapi.com) key, used by the `aimlapi` provider type
+  (OpenAI-compatible, `https://api.aimlapi.com/v1`). Enable it in `agent-config.toml`:
+
+  ```toml
+  [providers.aimlapi]
+  type = "aimlapi"
+  api_key_env = "AIMLAPI_API_KEY"
+  default_model = "openai/gpt-4.1-mini"
+  ```
+
+  Then set `provider = "aimlapi"` on any step in `[flows.*.steps.*]`.
 - `SPARC2_CONFIG_PATH`: Custom path to your configuration file
 
 ## Processing Modes

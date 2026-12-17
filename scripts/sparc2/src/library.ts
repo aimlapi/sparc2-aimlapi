@@ -31,6 +31,8 @@ export type { OpenAIProviderOptions } from "./agent/providers/openai-provider.ts
 
 export { OpenRouterProvider } from "./agent/providers/openrouter-provider.ts";
 export type { OpenRouterProviderOptions } from "./agent/providers/openrouter-provider.ts";
+export { AimlApiProvider } from "./agent/providers/aimlapi-provider.ts";
+export type { AimlApiProviderOptions } from "./agent/providers/aimlapi-provider.ts";
 
 export { MockProvider } from "./agent/providers/mock-provider.ts";
 export type { MockProviderOptions } from "./agent/providers/mock-provider.ts";

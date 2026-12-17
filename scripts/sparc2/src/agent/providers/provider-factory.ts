@@ -7,6 +7,7 @@ import { LLMProvider } from "../types.ts";
 import { MockProvider, MockProviderOptions } from "./mock-provider.ts";
 import { OpenAIProvider, OpenAIProviderOptions } from "./openai-provider.ts";
 import { OpenRouterProvider, OpenRouterProviderOptions } from "./openrouter-provider.ts";
+import { AimlApiProvider, AimlApiProviderOptions } from "./aimlapi-provider.ts";
 
 /**
  * Provider factory
@@ -26,6 +27,9 @@ export class ProviderFactory {
 
       case "openrouter":
         return new OpenRouterProvider(options as OpenRouterProviderOptions);
+
+      case "aimlapi":
+        return new AimlApiProvider(options as AimlApiProviderOptions);
 
       case "mock":
         return new MockProvider(options as MockProviderOptions);
@@ -56,6 +60,16 @@ export class ProviderFactory {
     options: OpenRouterProviderOptions,
   ): OpenRouterProvider {
     return new OpenRouterProvider(options);
+  }
+
+  /**
+   * Create an AI/ML API provider
+   * @param name Provider name
+   * @param options Provider options
+   * @returns AI/ML API provider
+   */
+  static createAimlApiProvider(name: string, options: AimlApiProviderOptions): AimlApiProvider {
+    return new AimlApiProvider(options);
   }
 
   /**
